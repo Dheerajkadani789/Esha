@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Esha ❤️ Sakura Festival</title>
+<style>
+body {
+  margin:0; padding:0;
+  font-family: 'Georgia', serif;
+  overflow-x:hidden;
+  text-align:center;
+  position:relative;
+  color:#3e2c1c;
+  background: linear-gradient(to top, #ffe4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+}
+
+/* LAYERED LIGHTS AND GLOW */
+.festival-bg {
+  position:fixed; top:0; left:0; width:100%; height:100%; z-index:-4;
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 0%, transparent 70%),
+              radial-gradient(circle at 80% 40%, rgba(255,200,200,0.2) 0%, transparent 70%),
+              radial-gradient(circle at 50% 70%, rgba(255,220,240,0.2) 0%, transparent 70%);
+}
+
+/* SAKURA PETALS */
+.leaf {
+  position:fixed;
+  width:10px; height:10px;
+  border-radius:50% 25% 50% 25%;
+  background: rgba(255,182,193,0.7);
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  0% {transform:translateY(-60px) rotate(0deg);}
+  100% {transform:translateY(110vh) rotate(360deg);}
+}
+
+/* LANTERNS */
+.lantern {
+  position:fixed;
+  width:15px; height:30px;
+  background: rgba(255,200,150,0.6);
+  border-radius:50% 50% 10% 10%;
+  box-shadow: 0 0 10px rgba(255,220,180,0.7);
+  animation:rise linear infinite;
+}
+@keyframes rise {
+  0% {transform:translateY(110vh);}
+  100% {transform:translateY(-50px);}
+}
+
+/* SPARKLES */
+.sparkle {position:fixed;width:4px;height:4px;background:rgba(255,255,200,0.9);border-radius:50%;pointer-events:none;animation:sparkleMove 5s linear infinite;}
+@keyframes sparkleMove{0%{transform:translateY(0) translateX(0);opacity:1;}50%{transform:translateY(-150px) translateX(30px);opacity:0.7;}100%{transform:translateY(-300px) translateX(-30px);opacity:0;}}
+
+/* HEARTS */
+.heart {position:fixed;width:12px;height:12px;background:rgba(255,100,130,0.8);clip-path: polygon(50% 0%, 61% 12%, 75% 15%, 85% 25%, 75% 35%, 61% 40%, 50% 50%, 39% 40%, 25% 35%, 15% 25%, 25% 15%, 39% 12%);pointer-events:none;animation:heartFloat linear infinite;}
+@keyframes heartFloat {0%{transform:translateY(0) translateX(0) scale(0.8);opacity:0.9;}50%{transform:translateY(-200px) translateX(20px) scale(1);}100%{transform:translateY(-400px) translateX(-20px) scale(0.8);opacity:0;}}
+
+/* VIGNETTE */
+.vignette {position:fixed;top:0;left:0;width:100%;height:100%;background: radial-gradient(circle at center, rgba(255,255,255,0) 60%, rgba(0,0,0,0.15) 100%); pointer-events:none; z-index:-1;}
+
+/* CONTENT */
+.container {max-width:800px;margin:0 auto;padding:60px 20px;position:relative; z-index:1;}
+.slide {opacity:0; transform:scale(0.95); transition: opacity 1.5s ease, transform 1.5s ease; margin:50px 0; padding:30px; background: rgba(255,245,250,0.95); border-radius:20px; box-shadow:0 15px 30px rgba(0,0,0,0.25);}
+.slide.active {opacity:1; transform:scale(1);}
+.shayari {font-size:19px; line-height:1.8; opacity:0; animation:textFade 2s ease forwards; text-align:justify; margin-top:15px;}
+@keyframes textFade {0%{opacity:0; transform:translateY(15px);}100%{opacity:1; transform:translateY(0);}}
+.final h2 {font-size:2.8rem; font-family:'Palatino Linotype', serif; color:#b71c1c; text-shadow:2px 2px 12px rgba(255,235,205,0.9); margin-bottom:15px;}
+.final .shayari {font-size:18px; color:#4e342e;}
+@media(max-width:600px){.shayari{font-size:16px; line-height:1.6;} .final h2{font-size:2rem;}}
+</style>
+</head>
+<body>
+
+<div class="festival-bg"></div>
+<div class="vignette"></div>
+
+<!-- Romantic Guitar Music -->
+<audio src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c9b4a5f35.mp3?filename=soft-romantic-hindi-style-11270.mp3" autoplay loop></audio>
+
+<div class="container">
+  <div class="slide"><p class="shayari">“Esha, tum meri zindagi ka wo hissa ho jo har pal roshni se bhar deta hai. Jaise sakura festival ki pink mehfil har taraf mehka ho, waise hi tum meri duniya ko roshan karti ho.”</p></div>
+  <div class="slide"><p class="shayari">“Tumhari yaadon ka khumaar hamesha mehsoos hota hai, jaise festival lights aur soft music mere dil mein bajta ho.”</p></div>
+  <div class="slide"><p class="shayari">“Har safha tumhari mohabbat ki khushboo se mehka hua lagta hai, aur main chahta hoon ki ye kahani kabhi khatam na ho.”</p></div>
+  <div class="slide"><p class="shayari">“Har subah tumhare khayalon se roshan hoti hai, aur har shaam tumhari yaad mein festival glow mehka jaata hai.”</p></div>
+  <div class="slide final"><h2>Esha, I Love You ❤️</h2><p class="shayari">“Meri zindagi ki har line tumse judi hai, aur main chahta hoon ki ye kahani hamesha tumhare saath likhi jaaye. Tum meri har subah ka noor aur har shaam ka sukoon ho.”</p></div>
+</div>
+
+<script>
+// Sakura leaves
+for(let i=0;i<60;i++){
+  let leaf=document.createElement('div'); leaf.classList.add('leaf');
+  leaf.style.left=Math.random()*window.innerWidth+'px';
+  leaf.style.animationDuration=(4+Math.random()*4)+'s';
+  leaf.style.width=8+Math.random()*18+'px';
+  leaf.style.height=8+Math.random()*18+'px';
+  document.body.appendChild(leaf);
+}
+
+// Sparkles
+for(let i=0;i<50;i++){
+  let s=document.createElement('div'); s.classList.add('sparkle');
+  s.style.left=Math.random()*window.innerWidth+'px';
+  s.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(s);
+}
+
+// Hearts
+for(let i=0;i<25;i++){
+  let h=document.createElement('div'); h.classList.add('heart');
+  h.style.left=Math.random()*window.innerWidth+'px';
+  h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h);
+}
+
+// Lanterns
+for(let i=0;i<15;i++){
+  let l=document.createElement('div'); l.classList.add('lantern');
+  l.style.left=Math.random()*window.innerWidth+'px';
+  l.style.animationDuration=(6+Math.random()*4)+'s';
+  document.body.appendChild(l);
+}
+
+// Slides
+const slides=document.querySelectorAll('.slide');
+let currentSlide=0;
+let slideInterval=5000;
+function showSlide(index){ slides.forEach((sl,i)=>{ if(i===index){ sl.style.opacity=1; sl.style.transform='scale(1)'; sl.classList.add('active'); typeWriter(sl.querySelector('.shayari')); }else{ sl.style.opacity=0; sl.style.transform='scale(0.95)'; sl.classList.remove('active'); } });}
+function nextSlide(){ currentSlide=(currentSlide+1)%slides.length; showSlide(currentSlide);}
+showSlide(currentSlide);
+setInterval(nextSlide,slideInterval);
+
+// Typewriter
+function typeWriter(el){ if(!el) return; const text=el.textContent; el.textContent=''; let i=0; function type(){ if(i<text.length){ el.textContent+=text.charAt(i); i++; setTimeout(type, 15);} } type(); }
+
+// Navigation
+let startX=0; document.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; });
+document.addEventListener('touchend', e=>{ let endX=e.changedTouches[0].clientX; if(startX-endX>50) nextSlide(); if(endX-startX>50){currentSlide=(currentSlide-1+slides.length)%slides.length;showSlide(currentSlide);} });
+document.addEventListener('keydown', e=>{if(e.key==="ArrowRight") nextSlide();if(e.key==="ArrowLeft"){currentSlide=(currentSlide-1+slides.length)%slides.length;showSlide(currentSlide);}});
+</script>
+</body>
+</html>
